@@ -1,3 +1,56 @@
-<div id="content"></div>
-<div id="orientation"></div>
-<div id="loader">Loading ...</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    #content, #orientation, #loader {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="content"></div>
+  <div id="orientation"></div>
+  <div id="loader">Loading ...</div>
+
+  <script>
+    window.SDK_OPTIONS = {
+      gameId: "mim4uot21hygwai6uek2u1t2ovb3lkzd",
+      onEvent: function (event) {
+        switch (event.name) {
+          case "SDK_GAME_START":
+            document.getElementById("content").dispatchEvent(new Event("SDK_GAME_START"));
+            break;
+          case "SDK_GAME_PAUSE":
+            document.getElementById("content").dispatchEvent(new Event("SDK_GAME_PAUSE"));
+            break;
+          case "SDK_READY":
+            console.log("SDK_READY");
+            break;
+        }
+      }
+    };
+
+    (function (a, b, c) {
+      var d = a.getElementsByTagName(b)[0];
+      if (!a.getElementById(c)) {
+        var s = a.createElement(b);
+        s.id = c;
+        s.src = "https://cdn.jsdelivr.net/gh/st39/sdk@main/sdk.js";
+        d.parentNode.insertBefore(s, d);
+      }
+    })(document, "script", "gamemonetize-sdk");
+  </script>
+</body>
+</html>
